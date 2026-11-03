@@ -1,0 +1,100 @@
+/* Header */
+.header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  height: 75px;
+  background-color: #f55a5a;
+  color: #ffffff;
+}
+
+.header img {
+  width: 34px;
+  height: 34px;
+}
+
+.header h1 {
+  font-size: 1.2rem;
+  font-weight: 500;
+  letter-spacing: -0.5px;
+  text-transform: lowercase;
+}
+
+/* One journal entry: photo on the left, info on the right */
+.journal-entry {
+  display: flex;
+  align-items: flex-start;
+  gap: 28px;
+  margin: 0 55px;
+  padding: 28px 0;
+  border-bottom: 1px solid #ededf0;
+}
+
+.journal-entry:first-of-type {
+  margin-top: 30px;
+}
+
+.journal-entry:last-of-type {
+  border-bottom: none;
+}
+
+.main-image-container {
+  flex-shrink: 0;
+}
+
+.main-image {
+  display: block;
+  width: 172px;
+  height: 230px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+/* Entry details */
+.info-container {
+  flex: 1;
+  padding-top: 24px;
+}
+
+.marker {
+  width: 10px;
+  height: 14px;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+
+.country {
+  font-size: 0.8rem;
+  font-weight: 400;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  vertical-align: middle;
+}
+
+.info-container a {
+  margin-left: 14px;
+  font-size: 0.8rem;
+  color: #918e9b;
+  text-decoration: underline;
+  vertical-align: middle;
+}
+
+.entry-title {
+  margin: 2px 0 20px;
+  font-size: 2.2rem;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.5px;
+}
+
+.trip-dates {
+  margin-bottom: 6px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.entry-text {
+  font-size: 0.85rem;
+  line-height: 1.55;
+}
