@@ -6,6 +6,8 @@ with Vite, writing JSX, creating custom components, and styling them. It is part
 of [Developer Atlas](../../README.md), my collection of projects from the
 Scrimba Fullstack Developer Path.
 
+![React Facts page with a dark header, a heading, a list of facts about React, and a faded React logo in the background](./screenshots/react-facts.png)
+
 ## What I learned
 
 1. Why you should care about React
@@ -54,6 +56,8 @@ npm run lint      # check the code with ESLint
 ```text
 react-facts/
 ├── public/
+├── screenshots/
+│   └── react-facts.png
 ├── src/
 │   ├── assets/
 │   ├── components/

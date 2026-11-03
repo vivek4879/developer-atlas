@@ -6,6 +6,8 @@ search them or filter by genre. It is part of
 [Developer Atlas](../../README.md), my collection of projects from the Scrimba
 Fullstack Developer Path.
 
+![Spiral Sounds vinyl store with a genre filter and a row of album cards showing title, artist, price, and an Add to Cart button](./screenshots/vinyl-store.png)
+
 ## Current features
 
 - Built with Node.js, Express, and SQLite
@@ -98,6 +100,8 @@ vinyl-store/
 │   └── index.js
 ├── routes/
 │   └── products.js
+├── screenshots/
+│   └── vinyl-store.png
 ├── createTable.js
 ├── data.js
 ├── package.json

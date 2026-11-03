@@ -2,6 +2,14 @@
 
 A platform for sharing ghostly encounters. A plain Node.js server (no framework) that serves a static front end, stores sightings in a JSON file, and streams live news over Server-Sent Events.
 
+## Screenshots
+
+![Home page with the site title, the tagline "The online home of paranormal sightings", and a link to the live news feed](./screenshots/from-the-other-side-home.png)
+
+![Sightings page with a card for each sighting showing its date, location, title, and a "Read in full" link](./screenshots/from-the-other-side-read.png)
+
+![Add Sighting form with title, time and date, location, and details fields and a submit button](./screenshots/from-the-other-side-upload.png)
+
 ## Run it
 
 ```

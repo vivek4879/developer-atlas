@@ -31,6 +31,8 @@ individually.
   facts about React, built with JSX and custom components.
 - [Digital Business Card](./projects/digital-business-card) — a profile card
   built with React components, React Icons, and plain CSS.
+- [Travel Journal](./projects/travel-journal) — a React app that renders
+  reusable entry components from an array of data, using props.
 
 More projects will be added as I progress through the course.
 
@@ -43,6 +45,7 @@ developer-atlas/
 │   ├── from-the-other-side/
 │   ├── react-facts/
 │   ├── startup-planet/
+│   ├── travel-journal/
 │   ├── vinyl-store/
 │   └── wild-horizons/
 └── README.md

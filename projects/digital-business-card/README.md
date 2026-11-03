@@ -6,6 +6,8 @@ short About and Interests sections, and a footer with social icons. It is part
 of [Developer Atlas](../../README.md), my collection of projects from the
 Scrimba Fullstack Developer Path.
 
+![Digital business card with a profile photo, name, job title, Email and LinkedIn buttons, About and Interests sections, and a row of social icons](./screenshots/digital-business-card.png)
+
 ## Current features
 
 - Built with React and Vite
@@ -49,6 +51,8 @@ npm run lint      # check the code with ESLint
 digital-business-card/
 ├── public/
 │   └── favicon.svg
+├── screenshots/
+│   └── digital-business-card.png
 ├── src/
 │   ├── assets/
 │   │   └── tintin.png

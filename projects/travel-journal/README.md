@@ -6,6 +6,8 @@ same reusable component, created from an array of data. It is part of
 [Developer Atlas](../../README.md), my collection of projects from the
 Scrimba Fullstack Developer Path.
 
+![Travel journal with a coral header and three entries for Mount Fuji, the Sydney Opera House, and Geirangerfjord, each with a photo, country, dates, and description](./screenshots/travel-journal.png)
+
 ## What I learned
 
 1. Why reusability matters in React
@@ -15,10 +17,12 @@ Scrimba Fullstack Developer Path.
 ## Current features
 
 - Built with React and Vite
-- Uses a single reusable `Entry` component for every journal entry
+- Describes every entry as an object in an array of data
+- Renders one reusable `SingleEntry` component per entry with `map()`
 - Passes each entry's details to the component as props
-- Renders the list of entries from an array of data
-- Styled with plain CSS
+- Gives each rendered entry a unique `key`
+- Destructures props in the component parameters
+- Styled with plain CSS using Flexbox
 - Uses ES modules
 
 ## Getting started
@@ -52,9 +56,19 @@ npm run lint      # check the code with ESLint
 ```text
 travel-journal/
 ├── public/
+│   └── favicon.svg
+├── screenshots/
+│   └── travel-journal.png
 ├── src/
 │   ├── assets/
+│   │   ├── globe.png
+│   │   └── marker.png
 │   ├── components/
+│   │   ├── Entry.jsx
+│   │   ├── Header.jsx
+│   │   └── SingleEntry.jsx
+│   ├── data/
+│   │   └── data.js
 │   ├── App.css
 │   ├── App.jsx
 │   ├── index.css
@@ -69,17 +83,23 @@ travel-journal/
 ## How it works
 
 - `main.jsx` renders the `App` component into the `#root` element.
-- Each journal entry is described by an object in an array of data.
-- The array is mapped to one component per entry, so adding a new entry only
-  means adding a new object to the data.
-- Each entry's details are passed to the component as props, which keeps the
-  component reusable and free of hard-coded content.
+- `data/data.js` exports an array of entry objects. Each one has an `id`, an
+  image, a title, a country, a Google Maps link, dates, and a description.
+- `App.jsx` renders `Header` and passes the array to `Entry` as the `entries`
+  prop.
+- `Entry.jsx` maps over `entries` and renders one `SingleEntry` for each,
+  using the entry's `id` as the `key`.
+- `SingleEntry.jsx` receives one `entry` as a prop and displays its photo,
+  location, title, dates, and text. Adding a new journal entry only means
+  adding a new object to the data, with no changes to the components.
+- `index.css` holds the global styles, such as the font and the border around
+  the journal. `App.css` holds the styles for the header and the entries.
 
 ## Planned improvements
 
 - Add a form for creating new entries
-- Add links to each place on a map
 - Save entries so they persist between visits
+- Replace the remote entry photos with local images
 - Make the layout responsive
 
 ## Author
