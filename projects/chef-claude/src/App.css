@@ -1,0 +1,124 @@
+header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    height: 90px;
+    background-color: #ffffff;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
+  }
+  
+  header img {
+    width: 50px;
+  }
+  
+  header h1 {
+    font-size: 1.8rem;
+    font-weight: 400;
+  }
+
+
+  .ready-section {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    background-color: #f0efeb;
+    border-radius: 6px;
+    padding: 10px 28px;
+    margin: 40px 0;
+  }
+  
+  .ready-section h3 {
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: #1f2937;
+  }
+  
+  .ready-section p {
+    font-size: 0.9rem;
+    color: #6b7280;
+  }
+  
+  .ready-section button {
+    background-color: #d17557;
+    color: #fafaf8;
+    border: none;
+    border-radius: 6px;
+    padding: 9px 18px;
+    font-size: 0.9rem;
+    cursor: pointer;
+  }
+
+  /* Page layout */
+main {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 30px 28px 60px;
+}
+
+/* Add-ingredient form */
+form {
+  display: flex;
+  gap: 12px;
+}
+
+form input {
+  flex: 1;
+  min-width: 0;
+  padding: 9px 13px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 0.9rem;
+}
+
+form button {
+  padding: 9px 17px;
+  background-color: #141413;
+  color: #fafaf8;
+  border: none;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+/* Section headings */
+main h2 {
+  margin: 36px 0 18px;
+  font-size: 1.6rem;
+  font-weight: 600;
+}
+
+/* Lists, for the ingredients and the recipe */
+main ul,
+main ol {
+  padding-left: 28px;
+}
+
+main li {
+  margin-bottom: 10px;
+  color: #475467;
+  font-size: 1rem;
+}
+
+main li::marker {
+  color: #475467;
+}
+
+/* The ready-box text needs a little space now that margins are reset */
+.ready-section h3 {
+  margin-bottom: 4px;
+}
+
+/* Recipe text */
+main p {
+  color: #475467;
+  line-height: 1.6;
+}
+
+/* Keep the box's own paragraph smaller than the recipe text */
+.ready-section p {
+  font-size: 0.9rem;
+}
