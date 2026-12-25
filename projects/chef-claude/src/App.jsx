@@ -6,6 +6,9 @@ import {useState} from 'react';
 
 function App() {
   const [ingredients, setIngredients] = useState([]);
+  const [recipe, setRecipe] = useState("");
+  const [isLoading, setLoadingState] = useState(false);
+  const [error, setError] = useState(null);
 
   const ingredientsListStatus = (curLength) =>{
     if(curLength == 0){
@@ -28,6 +31,35 @@ function App() {
         </ul>
       )
     }
+  }
+  const recipeHandler = async () =>{
+    setError(null);
+    setLoadingState(true);
+    try{
+      const response = await fetch("/api/recipe", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({'ingredients': ingredients})
+      });
+      if(!response.ok){
+        throw new Error('Error in response')
+
+      }
+      else{
+        const recipeResponse = await response.json();
+        setRecipe(recipeResponse.recipe);        
+      }
+    }
+    catch(error){
+      console.error(error);
+      setError("There is some server error");
+    }
+    finally{
+      setLoadingState(false);
+    }
+
   }
   const handleAddingIngredient = (event)=>{
     event.preventDefault()
@@ -65,7 +97,7 @@ function App() {
             <h3>Ready for a Recipe?</h3>
             <p>Generate a Recipe from your list of ingredients</p>
           </div>
-          <button type='button'>Get a recipe</button>
+          <button type='button' onClick={recipeHandler}>Get a recipe</button>
         </section>
       }
         <section>
