@@ -48,7 +48,12 @@ app.post('/api/recipe', async (req,res) =>{
             system: SYSTEM_PROMPT
           });
         console.log('Received', req.body);
-        const recipe = message.content[0].text;
+        // console.log(JSON.stringify(message, null, 2))
+        const textBlock = message.content.find(block => block.type === 'text')
+        if(!textBlock){
+          throw new Error(`No text block in response(stop_reason:${message.stop_reason}`);
+        }
+        const recipe = textBlock.text;
         res.json({recipe: recipe});
     }
     catch(error){

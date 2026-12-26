@@ -7,11 +7,11 @@ import {useState} from 'react';
 function App() {
   const [ingredients, setIngredients] = useState([]);
   const [recipe, setRecipe] = useState("");
-  const [isLoading, setLoadingState] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState(null);
 
   const ingredientsListStatus = (curLength) =>{
-    if(curLength == 0){
+    if(curLength === 0){
       return <p>No ingredients added, please add at least 3 ingredients</p>
     }
     else if(curLength <=2){
@@ -33,8 +33,9 @@ function App() {
     }
   }
   const recipeHandler = async () =>{
+    setRecipe("")
     setError(null);
-    setLoadingState(true);
+    setIsLoading(true);
     try{
       const response = await fetch("/api/recipe", {
         method: "POST",
@@ -44,22 +45,18 @@ function App() {
         body: JSON.stringify({'ingredients': ingredients})
       });
       if(!response.ok){
-        throw new Error('Error in response')
-
+        throw new Error(`Request failed: ${response.status}`)
       }
-      else{
-        const recipeResponse = await response.json();
-        setRecipe(recipeResponse.recipe);        
-      }
+      const recipeResponse = await response.json();
+      setRecipe(recipeResponse.recipe);        
     }
-    catch(error){
-      console.error(error);
-      setError("There is some server error");
+    catch(er){
+      console.error(er);
+      setError(er.message);
     }
     finally{
-      setLoadingState(false);
+      setIsLoading(false);
     }
-
   }
   const handleAddingIngredient = (event)=>{
     event.preventDefault()
@@ -74,17 +71,16 @@ function App() {
       </li>
     )
   })
-
+  const buttonMessage = isLoading?'Cooking':'Get a recipe';
   return (
     <>
-    
     <header>
       <img src = {chefClaudeImage} alt = "chef Claude logo" />
       <h1>Chef Claude</h1>
     </header>
     <main>
       <form onSubmit={handleAddingIngredient}>
-        <input type='text' name='input-Ingredient' placeholder='Oregano' aria-label='Add Ingredient'></input>
+        <input type='text' name='input-Ingredient' placeholder='Oregano' aria-label='Add Ingredient' required></input>
         <button type='submit'> + Add ingredient</button>
       </form>
       <section>
@@ -97,11 +93,20 @@ function App() {
             <h3>Ready for a Recipe?</h3>
             <p>Generate a Recipe from your list of ingredients</p>
           </div>
-          <button type='button' onClick={recipeHandler}>Get a recipe</button>
+          <button type='button' onClick={recipeHandler} disabled={isLoading}>{buttonMessage}</button>
         </section>
       }
-        <section>
+      { error &&
+          <p role="alert">{error}</p>
+      }
+      <section>
+        {recipe &&(
+        <>
         <h2>Suggested Recipe</h2>
+        <p>{recipe}</p>
+        </>
+        )
+        }
       </section>
     </main>
     </>
