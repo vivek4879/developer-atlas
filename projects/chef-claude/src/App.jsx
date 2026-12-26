@@ -5,12 +5,13 @@ import  chefClaudeImage from './assets/chef-claude-icon.png';
 import {useState} from 'react';
 import Markdown from 'react-markdown'
 
-
+const MAX_INGREDIENTS = 20;
 function App() {
   const [ingredients, setIngredients] = useState([]);
   const [recipe, setRecipe] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState(null);
+  const [inputError, setInputError] = useState(null);
 
   const ingredientsListStatus = (curLength) =>{
     if(curLength === 0){
@@ -62,8 +63,23 @@ function App() {
   }
   const handleAddingIngredient = (event)=>{
     event.preventDefault()
+    setInputError(null);
     const newIngredient = new FormData(event.target).get('input-Ingredient')
-    setIngredients(prev => [...prev,newIngredient]);
+    const cleanedIngredient = newIngredient.trim();
+    if(!cleanedIngredient){
+      setInputError('Input cannot be empty or just spaces.');
+      return;
+    }
+    if(ingredients.length>=MAX_INGREDIENTS){
+      setInputError(`You can only add up to ${MAX_INGREDIENTS} items.`);
+      return;
+    }
+    const isDuplicate = ingredients.some((item) => item.toLowerCase() === cleanedIngredient.toLowerCase());
+    if(isDuplicate){
+      setInputError('This item has already been added.');
+      return;
+    }
+    setIngredients(prev => [...prev,cleanedIngredient]);
     event.target.reset();
   }
   let ingredientsListItems = ingredients.map((ingredient)=>{
@@ -90,6 +106,10 @@ function App() {
           <input type='text' name='input-Ingredient' placeholder='Oregano' aria-label='Add Ingredient' required></input>
           <button type='submit'> + Add ingredient</button>
         </form>)
+      }
+      {
+        inputError &&
+        <p role='alert'>{inputError}</p>
       }
       {
         recipe && (

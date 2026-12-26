@@ -47,7 +47,7 @@ app.post('/api/recipe', async (req,res) =>{
             model: MODEL,
             system: SYSTEM_PROMPT
           });
-        console.log('Received', req.body);
+        // console.log('Received', req.body);
         // console.log(JSON.stringify(message, null, 2))
         const textBlock = message.content.find(block => block.type === 'text')
         if(!textBlock){
