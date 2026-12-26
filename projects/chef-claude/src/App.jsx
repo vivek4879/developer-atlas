@@ -136,7 +136,9 @@ function App() {
         {recipe &&(
         <>
         <h2>Suggested Recipe</h2>
-        <Markdown>{recipe}</Markdown>
+        <div className="recipe">
+          <Markdown>{recipe}</Markdown>
+        </div>
         </>
         )
         }

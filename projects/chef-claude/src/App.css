@@ -145,3 +145,112 @@ main p {
 .ready-section p {
   font-size: 0.9rem;
 }
+
+/* Add-ingredient form: a little room below it before the next block */
+form {
+  margin-bottom: 8px;
+}
+
+/* Buttons that are disabled while a recipe is loading */
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.ready-section button:not(:disabled):hover {
+  background-color: #bd654a;
+}
+
+form button:hover {
+  background-color: #2b2b29;
+}
+
+/* Visible keyboard focus that matches the accent colour */
+form input:focus-visible,
+form button:focus-visible,
+.ready-section button:focus-visible {
+  outline: 2px solid #d17557;
+  outline-offset: 2px;
+}
+
+/* Error and validation messages (every element with role="alert") */
+main [role="alert"] {
+  color: #b42318;
+  background-color: #fef3f2;
+  border: 1px solid #fecdca;
+  border-radius: 6px;
+  padding: 10px 14px;
+  margin-top: 14px;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+/* The refresh button sits alone at the top once a recipe exists */
+.refresh-button {
+  display: block;
+  margin-bottom: 4px;
+}
+
+/* The recipe returned by the model, rendered from Markdown */
+.recipe {
+  color: #475467;
+  line-height: 1.6;
+}
+
+.recipe h1 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #1f2937;
+  margin: 0 0 12px;
+}
+
+.recipe h2 {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #1f2937;
+  margin: 24px 0 10px;
+}
+
+.recipe h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #1f2937;
+  margin: 18px 0 8px;
+}
+
+.recipe p {
+  margin: 0 0 12px;
+}
+
+.recipe ul,
+.recipe ol {
+  margin: 0 0 12px;
+  padding-left: 28px;
+}
+
+.recipe li {
+  margin-bottom: 6px;
+}
+
+.recipe strong {
+  color: #1f2937;
+  font-weight: 600;
+}
+
+/* On narrow screens, stack the ready box and give the page a bit more room */
+@media (max-width: 560px) {
+  main {
+    padding: 20px 16px 40px;
+  }
+
+  .ready-section {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 16px 20px;
+    margin: 28px 0;
+  }
+
+  form {
+    flex-direction: column;
+  }
+}
