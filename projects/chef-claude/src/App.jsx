@@ -73,7 +73,11 @@ function App() {
       </li>
     )
   })
+  const handleRefresh = () => {
+    window.location.reload();
+  }
   const buttonMessage = isLoading?'Cooking':'Get a recipe';
+  const ingredientsHeadline = recipe?'Ingredients Used':'Ingredients on Hand';
   return (
     <>
     <header>
@@ -81,15 +85,22 @@ function App() {
       <h1>Chef Claude</h1>
     </header>
     <main>
-      <form onSubmit={handleAddingIngredient}>
-        <input type='text' name='input-Ingredient' placeholder='Oregano' aria-label='Add Ingredient' required></input>
-        <button type='submit'> + Add ingredient</button>
-      </form>
+      { !recipe && 
+        (<form onSubmit={handleAddingIngredient}>
+          <input type='text' name='input-Ingredient' placeholder='Oregano' aria-label='Add Ingredient' required></input>
+          <button type='submit'> + Add ingredient</button>
+        </form>)
+      }
+      {
+        recipe && (
+          <button type='button' className='refresh-button' onClick={handleRefresh}>Refresh</button>
+        )
+      }
       <section>
-        <h2>Ingredients on Hand</h2>
+        <h2>{ingredientsHeadline}</h2>
         {ingredientsListStatus(ingredients.length)}
       </section>
-      { ingredients.length >= 3 &&
+      { !recipe && ingredients.length >= 3 &&
         <section className="ready-section">
           <div>
             <h3>Ready for a Recipe?</h3>

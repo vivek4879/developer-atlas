@@ -84,6 +84,29 @@ form button {
   cursor: pointer;
 }
 
+/* Refresh button: a secondary (outlined) button that matches the dark and terracotta ones */
+.refresh-button {
+  padding: 9px 17px;
+  background-color: transparent;
+  color: #141413;
+  border: 1px solid #141413;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.refresh-button:hover {
+  background-color: #141413;
+  color: #fafaf8;
+}
+
+.refresh-button:focus-visible {
+  outline: 2px solid #d17557;
+  outline-offset: 2px;
+}
+
 /* Section headings */
 main h2 {
   margin: 36px 0 18px;
