@@ -33,6 +33,9 @@ individually.
   built with React components, React Icons, and plain CSS.
 - [Travel Journal](./projects/travel-journal) — a React app that renders
   reusable entry components from an array of data, using props.
+- [Chef Claude](./projects/chef-claude) — a React app that turns the
+  ingredients you have into a recipe, using state, forms, and conditional
+  rendering, with an Express server that calls the Anthropic API.
 
 More projects will be added as I progress through the course.
 
@@ -41,6 +44,7 @@ More projects will be added as I progress through the course.
 ```text
 developer-atlas/
 ├── projects/
+│   ├── chef-claude/
 │   ├── digital-business-card/
 │   ├── from-the-other-side/
 │   ├── react-facts/
