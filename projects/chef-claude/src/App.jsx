@@ -3,6 +3,8 @@
 import './App.css'
 import  chefClaudeImage from './assets/chef-claude-icon.png';
 import {useState} from 'react';
+import Markdown from 'react-markdown'
+
 
 function App() {
   const [ingredients, setIngredients] = useState([]);
@@ -103,7 +105,7 @@ function App() {
         {recipe &&(
         <>
         <h2>Suggested Recipe</h2>
-        <p>{recipe}</p>
+        <Markdown>{recipe}</Markdown>
         </>
         )
         }
